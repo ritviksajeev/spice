@@ -1,0 +1,84 @@
+:root {
+  --spice-accent: #A984FF;
+}
+
+/* ── Range slider ── */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  background: transparent;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--spice-accent, #A984FF);
+  border: 2px solid #050505;
+  box-shadow: 0 0 6px var(--spice-accent, #A984FF);
+  margin-top: -5px;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+
+input[type='range']:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 14px var(--spice-accent, #A984FF);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--spice-accent, #A984FF);
+  border: 2px solid #050505;
+  box-shadow: 0 0 6px var(--spice-accent, #A984FF);
+  cursor: pointer;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--spice-accent, #A984FF);
+  opacity: 0.4;
+  border-radius: 2px;
+}
+
+/* ── Key press animation ── */
+@keyframes keyGlow {
+  0% { box-shadow: 0 0 8px var(--spice-accent, #A984FF); }
+  50% { box-shadow: 0 0 22px var(--spice-accent, #A984FF); }
+  100% { box-shadow: 0 0 8px var(--spice-accent, #A984FF); }
+}
+
+/* ── Login wrong-password shake ── */
+@keyframes spice-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* ── Scanline overlay (very subtle) ── */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
